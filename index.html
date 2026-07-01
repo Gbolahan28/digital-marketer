@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Falana Gbolahan — Digital Marketing & Website Manager</title>
+    <meta name="description"
+        content="Falana Gbolahan — Digital Marketing & Website Manager. WordPress, SEO, landing pages and website performance for growing businesses.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --paper: #F4F5EF;
+            --paper-raised: #ECEEE4;
+            --ink: #181C19;
+            --ink-soft: #4B5450;
+            --amber: #D98E2B;
+            --teal: #14514A;
+            --rust: #B4502A;
+            --line: rgba(24, 28, 25, 0.12);
+            --radius: 4px;
+            --maxw: 1120px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            * {
+                animation-duration: 0.001ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.001ms !important;
+            }
+        }
+
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: 'IBM Plex Sans', sans-serif;
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        .wrap {
+            max-width: var(--maxw);
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+            margin: 0;
+            letter-spacing: -0.01em;
+        }
+
+        .eyebrow {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--teal);
+            outline-offset: 3px;
+        }
+
+        /* Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(244, 245, 239, 0.88);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 28px;
+            max-width: var(--maxw);
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+            font-size: 19px;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--amber);
+        }
+
+        .navlinks {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            font-size: 14px;
+        }
+
+        .navlinks a {
+            text-decoration: none;
+            color: var(--ink-soft);
+            transition: color .15s;
+        }
+
+        .navlinks a:hover {
+            color: var(--ink);
+        }
+
+        .cta-btn {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 13px;
+            background: var(--ink);
+            color: var(--paper) !important;
+            padding: 9px 16px;
+            border-radius: var(--radius);
+            text-decoration: none;
+            letter-spacing: 0.02em;
+            transition: background .15s;
+        }
+
+        .cta-btn:hover {
+            background: var(--teal);
+        }
+
+        .navtoggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 22px;
+            cursor: pointer;
+            color: var(--ink);
+        }
+
+        /* Hero */
+        .hero {
+            padding: 76px 0 40px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 48px;
+            align-items: end;
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 5.2vw, 60px);
+            line-height: 1.04;
+            margin-top: 14px;
+        }
+
+        .hero h1 em {
+            font-style: normal;
+            color: var(--teal);
+        }
+
+        .hero p.sub {
+            font-size: 18px;
+            color: var(--ink-soft);
+            max-width: 46ch;
+            margin-top: 20px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 14px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 13px;
+            padding: 12px 20px;
+            border-radius: var(--radius);
+            text-decoration: none;
+            letter-spacing: 0.02em;
+            display: inline-block;
+            border: 1px solid var(--ink);
+            transition: all .15s;
+        }
+
+        .btn-solid {
+            background: var(--ink);
+            color: var(--paper);
+        }
+
+        .btn-solid:hover {
+            background: var(--teal);
+            border-color: var(--teal);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--ink);
+        }
+
+        .btn-outline:hover {
+            background: var(--ink);
+            color: var(--paper);
+        }
+
+        .hero-card {
+            border: 1px solid var(--line);
+            background: var(--paper-raised);
+            border-radius: var(--radius);
+            padding: 22px;
+        }
+
+        .hero-card .role {
+            font-size: 14px;
+            color: var(--ink-soft);
+            margin-bottom: 12px;
+        }
+
+        .hero-card ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .hero-card li {
+            font-size: 14px;
+            display: flex;
+            gap: 10px;
+            align-items: baseline;
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--amber);
+            flex: none;
+            transform: translateY(-2px);
+        }
+
+        /* Ledger ticker */
+        .ledger {
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+            background: var(--ink);
+            color: var(--paper);
+            overflow: hidden;
+            margin-top: 56px;
+        }
+
+        .ledger-track {
+            display: flex;
+            width: max-content;
+            animation: scroll-left 32s linear infinite;
+        }
+
+        .ledger-item {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 13px;
+            padding: 14px 34px;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-right: 1px solid rgba(244, 245, 239, 0.14);
+        }
+
+        .ledger-item b {
+            color: var(--amber);
+            font-weight: 600;
+        }
+
+        @keyframes scroll-left {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        section {
+            padding: 88px 0;
+        }
+
+        .section-head {
+            max-width: 60ch;
+            margin-bottom: 44px;
+        }
+
+        .section-head h2 {
+            font-size: clamp(28px, 3.4vw, 38px);
+            margin-top: 10px;
+        }
+
+        .section-head p {
+            color: var(--ink-soft);
+            margin-top: 14px;
+            font-size: 16px;
+        }
+
+        /* Services */
+        .services {
+            background: var(--paper-raised);
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background: var(--line);
+            border: 1px solid var(--line);
+        }
+
+        .service-card {
+            background: var(--paper);
+            padding: 28px 24px;
+        }
+
+        .service-card .num {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            color: var(--amber);
+        }
+
+        .service-card h3 {
+            font-size: 19px;
+            margin-top: 14px;
+            font-weight: 600;
+        }
+
+        .service-card p {
+            font-size: 14px;
+            color: var(--ink-soft);
+            margin-top: 10px;
+        }
+
+        /* Work */
+        .work-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 28px;
+        }
+
+        .case {
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--paper-raised);
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity .5s ease, transform .5s ease;
+        }
+
+        .case.in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .case-body {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            flex: 1;
+        }
+
+        .case-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            padding: 4px 9px;
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            color: var(--ink-soft);
+        }
+
+        .case h3 {
+            font-size: 21px;
+        }
+
+        .case p.desc {
+            font-size: 14px;
+            color: var(--ink-soft);
+            margin: 0;
+        }
+
+        .case .stat {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 14px;
+            color: var(--teal);
+            border-top: 1px dashed var(--line);
+            padding-top: 12px;
+            margin-top: auto;
+        }
+
+        .case a.explore {
+            font-size: 13px;
+            text-decoration: none;
+            color: var(--ink);
+            border-bottom: 1px solid var(--ink);
+            width: fit-content;
+        }
+
+        .case a.explore:hover {
+            color: var(--rust);
+            border-color: var(--rust);
+        }
+
+        /* Toolkit */
+        .toolkit-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .tool-pill {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 13px;
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 9px 16px;
+            background: var(--paper-raised);
+        }
+
+        /* Contact */
+        .contact {
+            background: var(--ink);
+            color: var(--paper);
+        }
+
+        .contact .section-head p {
+            color: rgba(244, 245, 239, 0.72);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .contact-line {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 15px;
+            display: block;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(244, 245, 239, 0.18);
+            text-decoration: none;
+        }
+
+        .contact-line span {
+            color: rgba(244, 245, 239, 0.5);
+            font-size: 12px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .social-row {
+            display: flex;
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .social-row a {
+            text-decoration: none;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 13px;
+            border: 1px solid rgba(244, 245, 239, 0.3);
+            padding: 8px 14px;
+            border-radius: 20px;
+            color: var(--paper);
+            transition: background .15s;
+        }
+
+        .social-row a:hover {
+            background: rgba(244, 245, 239, 0.12);
+        }
+
+        .available {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            color: var(--amber);
+            border: 1px solid rgba(217, 142, 43, 0.4);
+            padding: 6px 12px;
+            border-radius: 20px;
+            margin-bottom: 18px;
+        }
+
+        .available .pulse {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--amber);
+            animation: pulse 1.8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.3;
+            }
+        }
+
+        footer {
+            padding: 26px 0;
+            font-size: 13px;
+            color: var(--ink-soft);
+        }
+
+        footer .wrap {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        @media (max-width: 860px) {
+            .navlinks {
+                display: none;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .service-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .work-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav class="nav">
+            <a href="#" class="logo">FG<span>.</span></a>
+            <ul class="navlinks">
+                <li><a href="#work">Work</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#toolkit">Toolkit</a></li>
+                <li><a href="#contact" class="cta-btn">Let's talk</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="wrap hero-grid">
+            <div>
+                <span class="eyebrow">Digital Marketing &amp; Website Manager — Lagos, Nigeria</span>
+                <h1>I keep websites fast, findable, and <em>converting.</em></h1>
+                <p class="sub">Three years turning WordPress builds, SEO fixes, and landing pages into measurable
+                    business outcomes — for banks, mortgage lenders, and retail brands across Nigeria, Kenya, and Qatar.
+                </p>
+                <div class="hero-actions">
+                    <a href="#work" class="btn btn-solid">See the work</a>
+                    <a href="mailto:gbolahanfalana@gmail.com" class="btn btn-outline">Email me</a>
+                </div>
+            </div>
+            <div class="hero-card">
+                <div class="role">Currently open to</div>
+                <ul>
+                    <li><span class="dot"></span> Website & CMS management (WordPress, custom PHP/MySQL)</li>
+                    <li><span class="dot"></span> On-page SEO & site performance</li>
+                    <li><span class="dot"></span> Landing page design & conversion optimization</li>
+                    <li><span class="dot"></span> Cross-functional marketing & design collaboration</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="ledger">
+            <div class="ledger-track" id="ledgerTrack"></div>
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <div class="wrap">
+            <div class="section-head">
+                <span class="eyebrow">What I do</span>
+                <h2>One person, the full website lifecycle</h2>
+                <p>From the first line of copy to the last analytics report — I handle the build, the search visibility,
+                    and the follow-through.</p>
+            </div>
+        </div>
+        <div class="service-grid">
+            <div class="service-card">
+                <div class="num">01</div>
+                <h3>Website & CMS Management</h3>
+                <p>WordPress and custom CMS builds, theme & plugin setup, role-based access, security and maintenance.
+                </p>
+            </div>
+            <div class="service-card">
+                <div class="num">02</div>
+                <h3>SEO & Performance</h3>
+                <p>On-page SEO, keyword-driven structure, page speed fixes that keep visitors from bouncing.</p>
+            </div>
+            <div class="service-card">
+                <div class="num">03</div>
+                <h3>Landing Pages & Conversion</h3>
+                <p>Pages built to move a visitor toward a form, a call, or a purchase — not just to look good.</p>
+            </div>
+            <div class="service-card">
+                <div class="num">04</div>
+                <h3>Ongoing Support</h3>
+                <p>Content updates, uptime, and technical support so the site keeps working after launch day.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="work">
+        <div class="wrap">
+            <div class="section-head">
+                <span class="eyebrow">Selected work</span>
+                <h2>Sites and campaigns I've owned end to end</h2>
+            </div>
+            <div class="work-grid">
+
+                <div class="case">
+                    <div class="case-body">
+                        <div class="case-tags"><span class="tag">Finance</span><span class="tag">Landing Pages</span>
+                        </div>
+                        <h3>FirstTrust Mortgage Bank</h3>
+                        <p class="desc">Designed and built conversion-focused landing pages for a mortgage lender's loan
+                            products.</p>
+                        <div class="stat">+35% online loan applications</div>
+                    </div>
+                </div>
+
+                <div class="case">
+                    <div class="case-body">
+                        <div class="case-tags"><span class="tag">Digital Marketing Firm</span><span
+                                class="tag">WordPress</span></div>
+                        <h3>Lamlan Digital Solutions — Kenya & Qatar</h3>
+                        <p class="desc">Owned 15+ client WordPress builds end to end, plus SEO cleanup on the flagship
+                            company site, working weekly with marketing teams across two countries.</p>
+                        <div class="stat">−25% bounce rate on flagship site</div>
+                    </div>
+                </div>
+
+                <div class="case">
+                    <div class="case-body">
+                        <div class="case-tags"><span class="tag">Banking</span><span class="tag">Custom CMS</span></div>
+                        <h3>Providus Bank</h3>
+                        <p class="desc">Built a custom PHP/MySQL CMS with role-based access, so content teams could
+                            publish without a developer.</p>
+                        <div class="stat">3+ teams publishing independently</div>
+                        <a class="explore" href="https://www.providusbank.com/home" target="_blank" rel="noopener">View
+                            live site →</a>
+                    </div>
+                </div>
+
+                <div class="case">
+                    <div class="case-body">
+                        <div class="case-tags"><span class="tag">Fintech</span><span class="tag">Web App</span></div>
+                        <h3>Goodgate Microfinance Bank</h3>
+                        <p class="desc">Responsive banking web app with real-time transactions and integrated payment
+                            gateways.</p>
+                        <div class="stat">2x user growth in 6 months</div>
+                        <a class="explore" href="https://www.goodgatefinance.com/" target="_blank" rel="noopener">View
+                            live site →</a>
+                    </div>
+                </div>
+
+                <div class="case">
+                    <div class="case-body">
+                        <div class="case-tags"><span class="tag">Interior Design</span><span class="tag">WordPress ·
+                                Elementor</span></div>
+                        <h3>A-Class Interior</h3>
+                        <p class="desc">Full brand-to-launch WordPress build for an Abuja interior design firm, from
+                            page structure to on-brand styling.</p>
+                        <a class="explore" href="https://aclassinterior.ng/" target="_blank" rel="noopener">View live
+                            site →</a>
+                    </div>
+                </div>
+
+                <div class="case">
+                    <div class="case-body">
+                        <div class="case-tags"><span class="tag">Public Sector</span><span class="tag">Laravel
+                                CMS</span></div>
+                        <h3>NDIC (Nigeria Deposit Insurance Corp.)</h3>
+                        <p class="desc">Migrated a static site into a structured Laravel + Blade CMS, rebuilding
+                            navigation, FAQs, and dynamic ticketing pages.</p>
+                        <a class="explore" href="https://ndic2.vercel.app/" target="_blank" rel="noopener">View live
+                            site →</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="toolkit">
+        <div class="wrap">
+            <div class="section-head">
+                <span class="eyebrow">Toolkit</span>
+                <h2>What I actually work in day to day</h2>
+            </div>
+            <div class="toolkit-list">
+                <span class="tool-pill">WordPress & Elementor</span>
+                <span class="tool-pill">Custom PHP / MySQL CMS</span>
+                <span class="tool-pill">On-Page SEO</span>
+                <span class="tool-pill">Page Speed & Core Web Vitals</span>
+                <span class="tool-pill">Landing Page Design</span>
+                <span class="tool-pill">HTML / CSS / JavaScript</span>
+                <span class="tool-pill">Laravel & RESTful APIs</span>
+                <span class="tool-pill">Payment Gateway Integration</span>
+                <span class="tool-pill">Git</span>
+                <span class="tool-pill">Cross-Functional Collaboration</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="wrap">
+            <div class="available"><span class="pulse"></span> Available for hire</div>
+            <div class="section-head">
+                <span class="eyebrow" style="color:rgba(244,245,239,0.6)">Get in touch</span>
+                <h2 style="color:var(--paper)">Have a website that needs to work harder?</h2>
+                <p>Whether it's a WordPress rebuild, an SEO clean-up, or a landing page that isn't converting — I'd like
+                    to hear about it.</p>
+            </div>
+            <div class="contact-grid">
+                <div>
+                    <a class="contact-line"
+                        href="mailto:gbolahanfalana@gmail.com"><span>Email</span>gbolahanfalana@gmail.com</a>
+                    <a class="contact-line" href="tel:+2347061334097"><span>Phone / WhatsApp</span>+234 706 133 4097</a>
+                    <a class="contact-line" href="https://github.com/Gbolahan28" target="_blank"
+                        rel="noopener"><span>Code</span>github.com/Gbolahan28</a>
+                    <div class="social-row">
+                        <a href="https://www.linkedin.com/in/falanagbolahan" target="_blank" rel="noopener">LinkedIn</a>
+                        <a href="https://x.com/educatedthug99" target="_blank" rel="noopener">Twitter / X</a>
+                    </div>
+                </div>
+                <div>
+                    <span class="eyebrow" style="color:rgba(244,245,239,0.6)">Based in</span>
+                    <p style="font-size:16px; margin-top:8px;">Lagos, Nigeria — open to remote and on-site roles.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="wrap">
+            <span>© 2026 Falana Gbolahan Lawrence</span>
+            <span>Built for the digital marketing & website management search.</span>
+        </div>
+    </footer>
+
+    <script>
+        // Ledger ticker content, duplicated for seamless loop
+        const metrics = [
+            ["Bounce rate", "−25%"],
+            ["Page load time", "−22%"],
+            ["Loan applications", "+35%"],
+            ["Sites shipped", "15+"],
+            ["User growth", "2x in 6 months"],
+            ["Deployment bugs", "−35%"],
+            ["User engagement", "+40%"]
+        ];
+        const track = document.getElementById('ledgerTrack');
+        function renderLedger() {
+            const chunk = metrics.map(([label, val]) =>
+                `<div class="ledger-item">${label} <b>${val}</b></div>`
+            ).join('');
+            track.innerHTML = chunk + chunk; // duplicate for seamless scroll
+        }
+        renderLedger();
+
+        // Reveal case cards on scroll
+        const cases = document.querySelectorAll('.case');
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+            });
+        }, { threshold: 0.15 });
+        cases.forEach(c => io.observe(c));
+    </script>
+
+</body>
+
+</html>
